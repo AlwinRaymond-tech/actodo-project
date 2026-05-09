@@ -1,25 +1,45 @@
-import logo from './logo.svg';
-import './App.css';
+import Header from "./components/Header";
+import Card from "./components/Card";
+import TodoContainer from "./components/TodoContainer";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+import Login from "./pages/Login";
+import Signup from "./pages/Signup";
+import Landing from "./pages/Landing";
+import { useState, useEffect } from "react";
 
-function App() {
+function App()
+{
+  const [users, setUsers] = useState(function () {
+    const savedUsers = localStorage.getItem("users");
+
+    if (savedUsers) {
+      return JSON.parse(savedUsers);
+    }
+
+    return [
+      {
+        username: "alwin",
+        password: "12345",
+      },
+    ];
+  });
+
+  useEffect(function () {
+    localStorage.setItem("users", JSON.stringify(users));
+  }, [users]);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<Login users={users} setUsers={setUsers} />}></Route>
+          <Route path="/signup" element={<Signup users={users} setUsers={setUsers} />}></Route>
+          <Route path="/landing" element={<Landing />}></Route>
+        </Routes>
+      </BrowserRouter>
     </div>
   );
 }
+
 
 export default App;
