@@ -4,7 +4,6 @@ import { useNavigate } from "react-router-dom";
 function Signup(props) 
 {
     const navigate = useNavigate();
-    const users = props.users;
     const setUsers = props.setUsers;
 
     const [eusername, setEusername] = useState("");
